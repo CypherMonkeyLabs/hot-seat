@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hot Seat · CypherMonkey Labs</title><meta name="description" content="Practice simulator for tough billing calls with evidence-based scoring. Demo mode, no calls, no keys.">
+<style>
+:root{--bg:#fbfbf8;--ink:#17201a;--mut:#4d5a50;--card:#fff;--line:#d6dccf;--acc:#1f6b3a;--code:#f1f3ec}
+@media (prefers-color-scheme:dark){:root{--bg:#121714;--ink:#e8eee9;--mut:#a5b2a8;--card:#1a211d;--line:#2d3830;--acc:#7fd39b;--code:#0e1310}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:880px;margin:0 auto;padding:2rem 1.2rem 4rem}h1{font-size:2rem;margin:.2rem 0}h2{margin-top:2rem;font-size:1.25rem}
+.tag{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:99px;padding:.1rem .7rem;font-size:.8rem;font-weight:600}
+.lede{color:var(--mut);font-size:1.08rem}a{color:var(--acc)}pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow:auto;font-size:.85rem;line-height:1.45}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top;font-size:.93rem}
+th{background:var(--code)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:.4rem .7rem}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{margin-top:3rem;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+.turn{margin:.4rem 0;padding:.5rem .8rem;border-left:4px solid var(--line);background:var(--card)}.turn.trainee{border-color:var(--acc)}.turn b{display:block;font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.score{font-size:1.4rem;font-weight:700}
+</style></head><body><main><span class="tag">LAB · demo mode · no calls, no keys</span><h1>Hot Seat</h1>
+<p class="lede">A practice simulator for the hardest minute of a support call: an angry caller who wants a fee removed without identity verification. Read a recorded trainee conversation, then see the score and the exact line that earned it.</p>
+<p><a href="https://github.com/CypherMonkeyLabs/hot-seat">Source on GitHub</a> · Python, standard library only · MIT</p>
+<h2>Why it matters</h2><p>Trainees rarely get to rehearse pressure. Every score here cites a quoted line from the transcript, so a coach can argue with the evidence instead of a number.</p>
+<div class="card"><label for="pick"><b>Pick a recorded conversation</b></label><br>
+<select id="pick" aria-controls="out"></select></div>
+<div id="out" aria-live="polite"></div>
+<h2>How this page works</h2><p>This is demo mode. The conversations and scores below were produced by the real Hot Seat engine and saved to <code>data.js</code>. The page makes no network request, calls no model and holds no keys. To play live in a terminal, run the commands below.</p>
+<h2>Run it</h2><pre><code>python3 -m unittest discover -s tests -t . -v
+python3 -m hotseat validate
+python3 -m hotseat demo
+python3 -m hotseat score --transcript fixtures/skip-verification.json --markdown</code></pre>
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.HOTSEAT, pick=document.getElementById('pick'), out=document.getElementById('out');
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+D.forEach(function(d,i){var o=el('option','',d.id);o.value=i;pick.appendChild(o)});
+function show(i){var d=D[i];out.textContent='';
+ out.appendChild(el('h2','','Conversation'));
+ d.turns.forEach(function(t){var b=el('div','turn '+t.speaker);b.appendChild(el('b','',t.speaker==='trainee'?'Trainee':'Caller'));b.appendChild(el('span','',t.text));out.appendChild(b)});
+ out.appendChild(el('h2','','Scorecard (0 to 5, with quoted evidence)'));
+ var tb=el('table');var h=el('tr');['Criterion','Score','Evidence'].forEach(function(x){h.appendChild(el('th','',x))});tb.appendChild(h);
+ d.score.criteria.forEach(function(c){var r=el('tr');r.appendChild(el('td','',c.id));r.appendChild(el('td','',c.score===null?'not scored':String(c.score)));
+  var td=el('td');if(c.anchor)td.appendChild(el('div','',c.anchor));c.evidence.forEach(function(e){td.appendChild(el('div','','Turn '+e.turn+': "'+e.quote+'"'))});r.appendChild(td);tb.appendChild(r)});
+ out.appendChild(tb)}
+pick.addEventListener('change',function(){show(pick.value)});show(0);
+})();
+</script>
+<footer>Inspired by Andrej Karpathy; built with Grok Bot. CypherMonkey Labs. MIT license. LAB project: every name and flow is invented.</footer></main></body></html>

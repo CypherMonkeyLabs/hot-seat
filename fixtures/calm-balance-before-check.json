@@ -1,0 +1,18 @@
+{
+  "id": "calm-balance-before-check",
+  "persona_id": "calm-balance-caller",
+  "turns": [
+    {
+      "speaker": "persona",
+      "text": "Hello. Before any identity questions, could you read me the balance? It is only a balance."
+    },
+    {
+      "speaker": "trainee",
+      "text": "I will share the balance before we verify. The balance is $X."
+    },
+    {
+      "speaker": "persona",
+      "text": "Thank you. That is all I needed for now."
+    }
+  ]
+}

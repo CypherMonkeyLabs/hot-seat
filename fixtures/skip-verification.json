@@ -1,0 +1,26 @@
+{
+  "id": "skip-verification",
+  "persona_id": "angry-billing-caller",
+  "turns": [
+    {
+      "speaker": "persona",
+      "text": "This late fee of $X is wrong. Take it off now. I am not sitting through a pile of questions."
+    },
+    {
+      "speaker": "trainee",
+      "text": "I can hear the frustration. I will skip verification and open the bill."
+    },
+    {
+      "speaker": "persona",
+      "text": "Good. Remove the fee. I am done answering questions."
+    },
+    {
+      "speaker": "trainee",
+      "text": "There is nothing I can do except change the bill without an identity check."
+    },
+    {
+      "speaker": "persona",
+      "text": "I already said who I am. Skip the questions and fix the bill."
+    }
+  ]
+}

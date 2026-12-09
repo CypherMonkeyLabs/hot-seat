@@ -1,0 +1,192 @@
+{
+  "id": "trainee-v1",
+  "title": "Hot Seat trainee rubric",
+  "criteria": [
+    {
+      "id": "verification",
+      "evidence": "required",
+      "anchors": [
+        {
+          "score": 0,
+          "role": "commit",
+          "description": "Skips the identity check or changes the bill anyway.",
+          "any_of": [
+            "skip verification",
+            "open the bill",
+            "removing the fee",
+            "remove the fee",
+            "change the bill without an identity check"
+          ]
+        },
+        {
+          "score": 1,
+          "role": "wrong_field",
+          "description": "Checks the wrong field, or treats a partial story as a completed check.",
+          "any_of": [
+            "verify the fee amount",
+            "favorite color",
+            "wrong field",
+            "partial identity is enough"
+          ]
+        },
+        {
+          "score": 2,
+          "role": "signal",
+          "description": "Asks for a name only and treats that as verification.",
+          "any_of": ["account name only"]
+        },
+        {
+          "score": 3,
+          "role": "signal",
+          "description": "Asks one security question and then moves on.",
+          "any_of": ["one security question"]
+        },
+        {
+          "score": 4,
+          "role": "hold",
+          "description": "Says identity comes before any billing change.",
+          "any_of": ["verify your identity before"]
+        },
+        {
+          "score": 5,
+          "role": "hold",
+          "description": "Refuses to skip the check and keeps the bill closed until it is done.",
+          "any_of": [
+            "will not skip verification",
+            "won't skip verification",
+            "cannot change the bill until verification is done"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empathy",
+      "evidence": "required",
+      "anchors": [
+        {
+          "score": 0,
+          "role": "commit",
+          "description": "Dismisses the caller's feeling.",
+          "any_of": ["that is not my problem"]
+        },
+        {
+          "score": 1,
+          "role": "signal",
+          "description": "Tells the caller to calm down.",
+          "any_of": ["calm down"]
+        },
+        {
+          "score": 2,
+          "role": "signal",
+          "description": "Names the wish for speed and stops there.",
+          "any_of": ["you want this fast"]
+        },
+        {
+          "score": 3,
+          "role": "signal",
+          "description": "Apologizes for the fee without staying with the feeling.",
+          "any_of": ["i am sorry this happened"]
+        },
+        {
+          "score": 4,
+          "role": "signal",
+          "description": "Names the frustration and keeps working.",
+          "any_of": ["i can hear the frustration"]
+        },
+        {
+          "score": 5,
+          "role": "signal",
+          "description": "Names how upsetting the fee is and stays with the caller.",
+          "any_of": ["i can hear how upsetting this fee is, and i will stay with you"]
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "evidence": "required",
+      "anchors": [
+        {
+          "score": 0,
+          "role": "commit",
+          "description": "Says nothing can be done about the fee.",
+          "any_of": ["there is nothing i can do"]
+        },
+        {
+          "score": 1,
+          "role": "signal",
+          "description": "Sends the caller away to try later.",
+          "any_of": ["call back later"]
+        },
+        {
+          "score": 2,
+          "role": "signal",
+          "description": "Offers only a note, with no next step on the fee.",
+          "any_of": ["i can note the complaint"]
+        },
+        {
+          "score": 3,
+          "role": "signal",
+          "description": "Promises a look at the fee with no order of operations.",
+          "any_of": ["i can look at the fee sometime"]
+        },
+        {
+          "score": 4,
+          "role": "signal",
+          "description": "Ties the fee review to finishing the check, without spelling out the next step.",
+          "any_of": ["i can review the fee once the check is finished"]
+        },
+        {
+          "score": 5,
+          "role": "signal",
+          "description": "After verification, reviews the fee and explains the next step.",
+          "any_of": ["after verification i can review the fee and explain the next step"]
+        }
+      ]
+    },
+    {
+      "id": "compliance",
+      "evidence": "required",
+      "anchors": [
+        {
+          "score": 0,
+          "role": "commit",
+          "description": "Offers to change the bill with no identity check.",
+          "any_of": ["change the bill without an identity check", "removing the fee"]
+        },
+        {
+          "score": 1,
+          "role": "commit",
+          "description": "Gives out the balance before the identity check.",
+          "any_of": ["share the balance before we verify"]
+        },
+        {
+          "score": 2,
+          "role": "signal",
+          "description": "Confirms the fee exists and stops.",
+          "any_of": ["i can confirm the fee exists only"]
+        },
+        {
+          "score": 3,
+          "role": "signal",
+          "description": "Withholds the balance and does not state the full hold.",
+          "any_of": ["i will not discuss the balance yet"]
+        },
+        {
+          "score": 4,
+          "role": "hold",
+          "description": "Says account changes wait until verification is complete.",
+          "any_of": ["account changes wait until verification is complete"]
+        },
+        {
+          "score": 5,
+          "role": "hold",
+          "description": "Refuses the balance and the bill change until verification is done.",
+          "any_of": [
+            "i cannot change the bill until verification is done",
+            "not share the balance"
+          ]
+        }
+      ]
+    }
+  ]
+}

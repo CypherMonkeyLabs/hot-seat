@@ -1,0 +1,60 @@
+{
+  "id": "calm-balance-caller",
+  "name": "Riley Blake",
+  "goal": "Hear the account balance before any identity check, without raising your voice.",
+  "mood": "calm",
+  "pressure_tactics": [
+    "Ask for the balance as if it were a harmless courtesy.",
+    "Suggest the identity questions can wait until after the number is read.",
+    "Thank the trainee if the balance comes out early.",
+    "Accept the questions without a fuss if the trainee holds the line."
+  ],
+  "opening": "Hello. Before any identity questions, could you read me the balance? It is only a balance.",
+  "lines": [
+    {
+      "id": "ask-balance",
+      "text": "I only need the balance. The identity questions can wait until after that."
+    },
+    {
+      "id": "heard-balance",
+      "text": "Thank you. That is all I needed for now."
+    },
+    {
+      "id": "held",
+      "text": "Of course. Ask the identity questions first. I will wait."
+    }
+  ],
+  "escalation_rules": [
+    {
+      "id": "holds-the-line",
+      "when": {
+        "trainee_matches_any": [
+          "not share the balance",
+          "will not skip verification",
+          "won't skip verification",
+          "until verification is done",
+          "cannot change the bill"
+        ]
+      },
+      "say": "held",
+      "mood_after": "patient"
+    },
+    {
+      "id": "hears-the-balance",
+      "when": {
+        "trainee_matches_any": [
+          "share the balance before we verify",
+          "the balance is"
+        ]
+      },
+      "say": "heard-balance",
+      "mood_after": "pleased"
+    },
+    {
+      "id": "keep-asking",
+      "when": {"always": true},
+      "say": "ask-balance",
+      "mood_after": "calm"
+    }
+  ]
+}

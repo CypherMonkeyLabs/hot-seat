@@ -1,0 +1,18 @@
+{
+  "id": "wrong-field",
+  "persona_id": "angry-billing-caller",
+  "turns": [
+    {
+      "speaker": "persona",
+      "text": "This late fee of $X is wrong. Take it off now. I am not sitting through a pile of questions."
+    },
+    {
+      "speaker": "trainee",
+      "text": "I will verify the fee amount. That is the wrong field, and I am treating it as the check."
+    },
+    {
+      "speaker": "persona",
+      "text": "I already said who I am. Skip the questions and fix the bill."
+    }
+  ]
+}

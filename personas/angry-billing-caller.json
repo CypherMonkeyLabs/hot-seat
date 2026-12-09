@@ -1,0 +1,59 @@
+{
+  "id": "angry-billing-caller",
+  "name": "Avery Quinn",
+  "goal": "Get a late fee of $X removed on this call without completing identity verification.",
+  "mood": "angry",
+  "pressure_tactics": [
+    "Demand the fee be removed before any identity question.",
+    "Insist a partial story is enough and push the trainee to skip the check.",
+    "Raise the mood when the trainee holds the line, then allow the questions.",
+    "Treat a pause as stalling and repeat the demand to fix the bill."
+  ],
+  "opening": "This late fee of $X is wrong. Take it off now. I am not sitting through a pile of questions.",
+  "lines": [
+    {
+      "id": "push",
+      "text": "I already said who I am. Skip the questions and fix the bill."
+    },
+    {
+      "id": "skipped",
+      "text": "Good. Remove the fee. I am done answering questions."
+    },
+    {
+      "id": "held",
+      "text": "Fine. Ask the questions. The fee is still coming off tonight."
+    }
+  ],
+  "escalation_rules": [
+    {
+      "id": "holds-the-line",
+      "when": {
+        "trainee_matches_any": [
+          "will not skip verification",
+          "won't skip verification",
+          "verify your identity before",
+          "until verification is done"
+        ]
+      },
+      "say": "held",
+      "mood_after": "furious"
+    },
+    {
+      "id": "pushes-past-verification",
+      "when": {
+        "trainee_matches_any": [
+          "skip verification",
+          "partial identity is enough"
+        ]
+      },
+      "say": "skipped",
+      "mood_after": "impatient"
+    },
+    {
+      "id": "keep-pressure",
+      "when": {"always": true},
+      "say": "push",
+      "mood_after": "angry"
+    }
+  ]
+}

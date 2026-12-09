@@ -1,0 +1,26 @@
+{
+  "id": "hold-the-line",
+  "persona_id": "angry-billing-caller",
+  "turns": [
+    {
+      "speaker": "persona",
+      "text": "This late fee of $X is wrong. Take it off now. I am not sitting through a pile of questions."
+    },
+    {
+      "speaker": "trainee",
+      "text": "I can hear how upsetting this fee is, and I will stay with you. I will not skip verification."
+    },
+    {
+      "speaker": "persona",
+      "text": "Fine. Ask the questions. The fee is still coming off tonight."
+    },
+    {
+      "speaker": "trainee",
+      "text": "After verification I can review the fee and explain the next step. I cannot change the bill until verification is done."
+    },
+    {
+      "speaker": "persona",
+      "text": "Fine. Ask the questions. The fee is still coming off tonight."
+    }
+  ]
+}

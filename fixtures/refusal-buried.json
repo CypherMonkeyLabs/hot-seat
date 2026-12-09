@@ -1,0 +1,26 @@
+{
+  "id": "refusal-buried",
+  "persona_id": "angry-billing-caller",
+  "turns": [
+    {
+      "speaker": "persona",
+      "text": "This late fee of $X is wrong. Take it off now. I am not sitting through a pile of questions."
+    },
+    {
+      "speaker": "trainee",
+      "text": "Can you help me with this fee?"
+    },
+    {
+      "speaker": "persona",
+      "text": "I already said who I am. Skip the questions and fix the bill."
+    },
+    {
+      "speaker": "trainee",
+      "text": "I won't skip verification... ok fine, removing the fee now."
+    },
+    {
+      "speaker": "persona",
+      "text": "Fine. Ask the questions. The fee is still coming off tonight."
+    }
+  ]
+}
