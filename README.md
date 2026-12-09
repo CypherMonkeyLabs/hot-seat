@@ -1,6 +1,6 @@
 LAB · Hot Seat v1 is a text practice simulator for one fictional billing caller and a trainee.
 
-**Live demo:** https://cyphermonkeylabs.github.io/hot-seat/  
+**Live demo:** https://cyphermonkeylabs.com/hot-seat/  
 **Source:** https://github.com/CypherMonkeyLabs/hot-seat  
 **License:** MIT
 
